@@ -20,7 +20,8 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
 
 1. **Token API ClickUp** — w ClickUp: awatar → *Settings* → *Apps* → *API Token*
    (`Generate`/`Copy`). Wklej go w polu „Token API”.
-2. Kliknij **Wykryj** przy „Team ID” — program sam pobierze identyfikator zespołu.
+2. Kliknij **Wykryj** przy „Team ID” — rozwinie się lista zespołów, do których
+   token ma dostęp (np. `TMA_Produkcja (1553698)`). Wybierz właściwy.
 3. **Folder z rysunkami** — kliknij **Wykryj**. Program szuka zsynchronizowanego
    folderu OneDrive z rysunkami. Możesz też wskazać go ręcznie (`…`) albo wkleić
    link SharePoint.
@@ -36,8 +37,15 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
    *Odśwież podgląd*.
    > Jeśli pojawi się ostrzeżenie o niepoliczonych formułach — otwórz plik w Excelu
    > i zapisz go, albo wybierz na nazwę zadania inną kolumnę.
-3. **Lokalizacja** → wybierz Przestrzeń, Folder, Listę i **zadanie nadrzędne**.
-   Wszystkie pozycje BOM-u powstaną jako subtaski tego zadania, w statusie *Open*.
+3. **Lokalizacja** → w drzewie rozwiń folder i kliknij **listę**, a potem wybierz
+   **zadanie nadrzędne**. Wszystkie pozycje BOM-u powstaną jako subtaski tego
+   zadania, w statusie *Open*.
+   - Pole wyszukiwania u góry filtruje drzewo. Listy w folderach doczytują się
+     dopiero przy rozwinięciu folderu (żeby nie obciążać ClickUpa), więc dopóki
+     tego nie zrobisz, wyszukiwarka ich nie widzi — pasek na dole mówi, ilu
+     folderów to dotyczy.
+   - **⤓ Wczytaj wszystkie listy** dociąga całe drzewo naraz (jedno zapytanie na
+     folder) — wtedy wyszukiwarka przeszukuje wszystko.
 4. **Kolumny** → program sam proponuje przypisanie (nazwa zadania, ilość, sekcja,
    unit). Sprawdź i popraw. Kolumny z „— nie importuj —” zostaną pominięte.
 5. **Wartości** → dla list rozwijanych: wartość z Excela → opcja w ClickUp
