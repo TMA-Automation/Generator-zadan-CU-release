@@ -1,17 +1,17 @@
-# Tworzenie zadań w ClickUp — instrukcja
+# Generator zadań do ClickUp — instrukcja
 
-Aplikacja tworzy zadania w ClickUp na podstawie BOM-u z Excela i dołącza do nich
+Aplikacja generuje zadania w ClickUp na podstawie BOM-u z Excela i dołącza do nich
 rysunki z OneDrive. Zastępuje ręczny import przez stronę ClickUpa i ręczne wgrywanie
 rysunków do każdego zadania osobno.
 
 ## Instalacja
 
-1. Pobierz `TworzenieZadanCU.exe` z najnowszego wydania (zakładka **Releases**).
-2. Skopiuj plik do **lokalnego** folderu, np. `C:\TworzenieZadanCU\`.
+1. Pobierz `GeneratorZadanCU.exe` z najnowszego wydania (zakładka **Releases**).
+2. Skopiuj plik do **lokalnego** folderu, np. `C:\GeneratorZadanCU\`.
    Na pulpicie zostaw tylko skrót.
    > Nie uruchamiaj programu z folderu OneDrive — synchronizacja blokuje plik
    > i aktualizacja się nie powiedzie.
-3. Uruchom `TworzenieZadanCU.exe`. Instalacja nie jest potrzebna.
+3. Uruchom `GeneratorZadanCU.exe`. Instalacja nie jest potrzebna.
 
 Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy kliknąć
 „⬇ Pobierz i zainstaluj”.
@@ -26,8 +26,11 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
    folderu OneDrive z rysunkami. Możesz też wskazać go ręcznie (`…`) albo wkleić
    link SharePoint.
 4. **Typy plików** — zaznacz, co ma trafiać do zadania (domyślnie `.pdf`).
-5. **Konwersja PDF na JPG** — włączona pokazuje rysunek jako podgląd w zadaniu.
+   Te pliki idą do ClickUpa takie, jakie leżą na OneDrive.
+5. **`.jpg` — podgląd stron z PDF** — zaznaczone dokłada do zadania rysunek jako
+   obrazek, **obok** pliku PDF (ClickUp pokazuje go od razu, bez pobierania).
    DPI 150 to dobry kompromis między czytelnością a rozmiarem.
+   > Chcesz sam podgląd, bez PDF-a do pobrania? Odznacz `.pdf`, zostaw `.jpg`.
 6. **Zapisz** (zobaczysz „✓ Zapisano”).
 
 ## Tworzenie zadań z BOM-u
@@ -37,9 +40,11 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
    *Odśwież podgląd*.
    > Jeśli pojawi się ostrzeżenie o niepoliczonych formułach — otwórz plik w Excelu
    > i zapisz go, albo wybierz na nazwę zadania inną kolumnę.
-3. **Lokalizacja** → w drzewie rozwiń folder i kliknij **listę**, a potem wybierz
-   **zadanie nadrzędne**. Wszystkie pozycje BOM-u powstaną jako subtaski tego
-   zadania, w statusie *Open*.
+3. **Lokalizacja** → w drzewie rozwiń folder i kliknij **listę**. Wszystkie pozycje
+   BOM-u powstaną w statusie *Open*.
+   - **Zadanie nadrzędne jest opcjonalne.** Zostaw „— brak: zadania bezpośrednio na
+     liście —”, jeśli lista sama jest celem (tak bywa najczęściej). Wybierz zadanie
+     tylko wtedy, gdy detale mają być jego subtaskami.
    - Pole wyszukiwania u góry filtruje drzewo. Listy w folderach doczytują się
      dopiero przy rozwinięciu folderu (żeby nie obciążać ClickUpa), więc dopóki
      tego nie zrobisz, wyszukiwarka ich nie widzi — pasek na dole mówi, ilu
