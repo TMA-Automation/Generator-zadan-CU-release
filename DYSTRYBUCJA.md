@@ -70,17 +70,88 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
 ## Wgrywanie rysunków
 
 Po utworzeniu zadań program przechodzi do kroku **Rysunki** i sam przeszukuje folder
-z rysunkami. Dla każdego detalu bierze **najwyższą rewizję** rysunku (`DRW-A`, `DRW-B`,
-`DRW-C` → `DRW-C`); modele 3D nie mają rewizji i przechodzą wszystkie.
+z rysunkami. Szuka rewizji wskazanej w nazwie zadania (czyli tej z BOM-u); modele 3D
+nie mają rewizji i przechodzą wszystkie.
+
+**Gdy na dysku jest nowsza rewizja niż w BOM-ie** (np. BOM mówi `DRW-B`, a leży już
+`DRW-C`), program:
+
+- napisze o tym w logu i w pasku na dole („nowsza rewizja: N”),
+- dołączy do zadania **oba** rysunki — ten z BOM-u i nowszy,
+- po wysyłce doda w zadaniu **komentarz**, że wykryto nowszą rewizję.
+
+Dzięki temu nikt nie montuje według starego rysunku, a decyzja, która rewizja
+obowiązuje, zostaje po stronie konstrukcji. Lista takich pozycji jest też w raporcie
+CSV (kolumny „Rewizja z BOM” i „Nowsza rewizja”).
 
 Kliknij **⬆ Wyślij rysunki do ClickUp**. Log pokaże, co poszło, a na końcu — listę
 pozycji, dla których nie znaleziono żadnego pliku.
+
+**Sprawdzenie stanu przed wysyłką.** Przycisk **🔎 Sprawdź stan w ClickUp** pokazuje,
+co jest w zadaniach, bez wysyłania czegokolwiek:
+
+- `✓ komplet w ClickUp` — zadanie ma już wszystkie swoje pliki,
+- `⚠ w ClickUp jest 1, brakuje: …` — część plików jest, brakuje wymienionych,
+- `✗ brak załączników w ClickUp` — zadanie jest puste.
+
+Na dole widać podsumowanie: *komplet: X · częściowo: Y · brak: Z*. Wynik zostaje
+w pamięci, więc wysyłka nie pyta ClickUpa drugi raz.
+
+**Wysyłka dosyła tylko to, czego brakuje.** Zadanie, które ma już PDF, dostanie sam
+brakujący podgląd JPG — nic się nie dubluje. Jeśli któreś zadanie ma **komplet**,
+program zapyta:
+
+- **Tak** — wyślij mimo to (w zadaniu pojawi się drugi raz),
+- **Nie** — pomiń te pliki i wyślij tylko brakujące,
+- **Anuluj** — nie wysyłaj nic.
+
+Dzięki temu kliknięcie „Wyślij" drugi raz nie zaśmieca zadań kopiami.
+
+**Zadania są wysyłane po kolei, każde w całości**: rysunki z BOM-u → komentarz
+o nowszej rewizji → nowsza rewizja → wypisanie Cię z obserwujących. Dopiero potem
+program bierze się za następne zadanie. Widać więc na bieżąco, co jest już zrobione,
+a nowszy rysunek jest w ClickUpie ostatnim (czyli najświeższym) załącznikiem.
+
+## Tabela rysunków
+
+Ekran **Rysunki** pokazuje pozycję po pozycji. Kolumna „Stan” mówi, co wymaga reakcji:
+
+| Stan | Znaczenie |
+|---|---|
+| ✗ brak plików | na dysku nie ma żadnego rysunku dla tego indeksu |
+| ✗ brak w CU | pliki są, ale w zadaniu nie ma jeszcze żadnego |
+| ⚠ częściowo | część plików już wisi w zadaniu, reszty brakuje (kolumna „Brakuje”) |
+| ✓ komplet | zadanie ma wszystko, co miało dostać |
+| ? niesprawdzone | nie pytaliśmy jeszcze ClickUpa o to zadanie |
+
+- **Sortowanie** — kliknij nagłówek kolumny, drugi klik odwraca kolejność. Domyślnie
+  braki są na górze, komplety na dole.
+- **Szukaj** — wpisz nazwę zadania, nazwę pliku albo sam indeks. Myślniki i wielkość
+  liter nie mają znaczenia (`tma006406` znajdzie `TMA-006406-A DRW-B.pdf`).
+  `Esc` czyści pole.
+- **Pokaż** — filtr: *Do wysłania*, *Bez plików na dysku*, *Nowsza rewizja*, *Komplet*…
+- **Przejście do zadania** — kolumna „ID zadania” pokazuje identyfikator z ClickUpa.
+  Kliknij go (albo dwuklik w wiersz, `Enter`, przycisk **↗ Otwórz zadanie w ClickUp**),
+  żeby otworzyć zadanie w przeglądarce. Prawym przyciskiem skopiujesz **ID** — do
+  wklejenia w wyszukiwarkę ClickUpa — albo link i listę plików.
+
+W trakcie wysyłki wiersze przeskakują na `✓ komplet`, gdy ich zadanie zostanie
+domknięte.
 
 ## Tylko rysunki (bez tworzenia zadań)
 
 Na ekranie **Start** wybierz *Tylko rysunki do istniejących zadań*, wskaż listę
 i zadanie nadrzędne, a program dopasuje rysunki do zadań, które już są w ClickUp
 (po indeksie `TMA-XXXXX` w nazwie zadania).
+
+**Zadanie nadrzędne zawęża to, co zobaczysz.** Gdy je wskażesz, w tabeli pojawią się
+wyłącznie jego subtaski (na dowolnym poziomie) — reszta listy nie ma z importem nic
+wspólnego. Zostawione „— brak —” pokazuje całą listę. Pierwsza linia logu mówi wprost,
+skąd wzięły się pozycje.
+
+Jeśli na liście jest **kilka zadań o tej samej nazwie** (ten sam detal w różnych
+technologiach albo ilościach), każde z nich dostanie swój komplet rysunków — nie
+tylko pierwsze.
 
 ## Częste pytania
 
@@ -95,6 +166,18 @@ przerywaj, nie klikaj ponownie.
 **Nie znaleziono rysunku, choć plik jest.**
 Sprawdź, czy nazwa pliku zaczyna się od indeksu detalu (`TMA-007793…`) i czy typ
 pliku jest zaznaczony w ustawieniach.
+
+**W logu jest „plik jest dostępny tylko w chmurze”.**
+OneDrive pokazuje taki plik normalnie, ale jego treści nie ma na dysku — najczęściej
+dlatego, że **synchronizacja jest wstrzymana**. Wznów ją (ikona OneDrive w zasobniku)
+albo kliknij folder z rysunkami prawym przyciskiem → *Zawsze zachowuj na tym
+urządzeniu*, a potem powtórz wysyłkę. Program pomija taki plik, ale resztę
+załączników zadania wysyła normalnie.
+
+**Czy program dopisze mnie do obserwujących setek zadań?**
+Nie. ClickUp robi to automatycznie przy każdym zadaniu, komentarzu i załączniku,
+więc program po domknięciu zadania sam Cię z niego wypisuje. Przełącznik jest
+w ustawieniach ⚙, sekcja „ClickUp — powiadomienia”.
 
 **Skąd program wie, jak przypisać kolumny?**
 Za pierwszym razem zgaduje po nazwach. Twoje poprawki zapamiętuje jako profil dla
