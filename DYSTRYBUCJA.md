@@ -136,7 +136,13 @@ Ekran **Rysunki** pokazuje pozycję po pozycji. Kolumna „Stan” mówi, co wym
   wklejenia w wyszukiwarkę ClickUpa — albo link i listę plików.
 
 W trakcie wysyłki wiersze przeskakują na `✓ komplet`, gdy ich zadanie zostanie
-domknięte.
+domknięte, a pasek na dole pokazuje **ile jeszcze zostało**:
+`Zadanie 21 z 172: … (12%) · pozostało ≈ 8 min`. Czas jest szacowany z dotychczasowego
+tempa, więc gdy ClickUp każe czekać na limit — sam się wydłuża.
+
+Jeśli spróbujesz zamknąć program (przyciskiem „Zakończ” albo krzyżykiem), zanim
+rysunki pójdą do ClickUpa, program zapyta, czy na pewno — i powie, ilu zadań to
+dotyczy.
 
 ## Tylko rysunki (bez tworzenia zadań)
 
@@ -162,6 +168,12 @@ Nie. Program pobiera nazwy zadań z listy (razem z zamkniętymi) i oznacza je ja
 **Program czeka i pisze coś o limicie.**
 ClickUp ogranicza liczbę żądań na minutę. Program sam odczekuje i ponawia — nie
 przerywaj, nie klikaj ponownie.
+
+**W zadaniu wylądował ten sam model dwa razy.**
+Tak było do v1.1: w folderze leżą `TMA-1-A.step` i `TMA-1-A (1).step` (ślad po
+ponownym pobraniu) i oba szły jako osobne załączniki. Teraz program bierze z takiej
+pary nowszy plik i pisze w logu, ile kopii pominął. Stare duplikaty w ClickUpie
+trzeba usunąć ręcznie.
 
 **Nie znaleziono rysunku, choć plik jest.**
 Sprawdź, czy nazwa pliku zaczyna się od indeksu detalu (`TMA-007793…`) i czy typ
