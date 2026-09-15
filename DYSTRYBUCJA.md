@@ -47,10 +47,12 @@ Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla obu modu�
    obrazek, **obok** pliku PDF (ClickUp pokazuje go od razu, bez pobierania).
    DPI 150 to dobry kompromis między czytelnością a rozmiarem.
    > Chcesz sam podgląd, bez PDF-a do pobrania? Odznacz `.pdf`, zostaw `.jpg`.
-6. **Automatyka — schemat**: „Dołącz też oryginalny PDF wybranej strony” —
-   **domyślnie włączone**. Obok podglądu JPG (widać go w ClickUp bez pobierania)
-   zadanie dostaje też oryginalny, wektorowy PDF tej samej strony schematu —
-   przydatny do wydruku. Dotyczy tylko modułu Automatyka.
+6. **Automatyka — schemat**: dwa niezależne przełączniki. „Dołącz oryginalny PDF
+   wybranej strony schematu” — **domyślnie włączone** — dokłada oryginalny, wektorowy
+   PDF strony schematu, przydatny do wydruku. „Dołącz też podgląd JPG wybranej strony
+   schematu” — **domyślnie wyłączone** — dokłada dodatkowo obrazek (widać go w ClickUp
+   bez pobierania); JPG dubluje treść PDF-a, więc zostaje jako opcja, nie domyślne
+   zachowanie. Dotyczy tylko modułu Automatyka.
 7. **Zapisz** (zobaczysz „✓ Zapisano”).
 
 ## Moduł: Konstrukcja mechaniczna — tworzenie zadań z BOM-u
@@ -62,9 +64,15 @@ Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla obu modu�
    > i zapisz go, albo wybierz na nazwę zadania inną kolumnę.
 3. **Lokalizacja** → w drzewie rozwiń folder i kliknij **listę**. Wszystkie pozycje
    BOM-u powstaną w statusie *Open*.
-   - **Zadanie nadrzędne jest opcjonalne.** Zostaw „— brak: zadania bezpośrednio na
+   - **Zadanie nadrzędne jest opcjonalne** i wybiera się z osobnego drzewa pod
+     listą (nie z rozwijanej listy) — zostaw „— brak: zadania bezpośrednio na
      liście —”, jeśli lista sama jest celem (tak bywa najczęściej). Wybierz zadanie
-     tylko wtedy, gdy detale mają być jego subtaskami.
+     tylko wtedy, gdy detale mają być jego subtaskami; można wskazać dowolny
+     subtask, na dowolnej głębokości, nie tylko zadanie najwyższego poziomu.
+     Wpisanie fragmentu nazwy w polu wyszukiwania nad drzewem filtruje je na
+     dowolnym poziomie zagnieżdżenia naraz. Przy listach z bardzo wieloma
+     subtaskami pobranie ich wszystkich bywa długie (pasek na dole pokazuje,
+     ile już pobrano) — to jednorazowy koszt przy pierwszym kliknięciu listy.
    - Pole wyszukiwania u góry filtruje drzewo. Listy w folderach doczytują się
      dopiero przy rozwinięciu folderu (żeby nie obciążać ClickUpa), więc dopóki
      tego nie zrobisz, wyszukiwarka ich nie widzi — pasek na dole mówi, ilu
@@ -223,15 +231,24 @@ zostawić pozycję bez strony — zadanie i tak powstanie, tylko bez widoku sche
 **Co dostaje każde zadanie:**
 - tagi `automatyka` i `offline` (muszą już istnieć w ClickUp — jeśli nie, program
   zgłosi błąd przy pierwszej próbie),
-- podgląd JPG wybranej strony schematu,
-- oryginalny PDF tej samej strony — **jeśli włączone w ustawieniach** (domyślnie
-  tak; patrz sekcja „Automatyka — schemat” wyżej).
+- oryginalny PDF wybranej strony schematu — **domyślnie włączone** w ustawieniach,
+- podgląd JPG tej samej strony — **jeśli włączone w ustawieniach** (domyślnie
+  wyłączone; patrz sekcja „Automatyka — schemat” wyżej),
+- **komentarz z danymi z tabeli „Parts list” schematu** (producent, numer typu,
+  part number, ilość, opis) — jeśli dla oznaczenia urządzenia znajdzie się
+  dopasowanie w tej tabeli. Komentarz jest **prawdziwą tabelą** w ClickUp (tą
+  samą, jaką dostaniesz po ręcznym wklejeniu tabeli z Excela), nie zwykłym
+  tekstem. Brak dopasowania w Parts list nie jest błędem — nie każde urządzenie
+  ma tam swój wpis, wtedy ten krok po prostu nic nie robi.
 
 **Uzupełnianie braków w istniejących zadaniach.** Zadanie, które już istnieje na
 liście, nie jest tworzone od nowa — program sprawdza, czego mu brakuje (tagów,
-JPG-a, PDF-a) i dosyła tylko to. Każdy plik liczy się do kompletu **niezależnie**:
-jeśli wysyłka PDF-a się nie powiedzie, a JPG już poszedł, kolejna próba wyśle
-tylko brakujący PDF — JPG nie zdubluje się.
+JPG-a, PDF-a, komentarza) i dosyła tylko to. Każdy plik liczy się do kompletu
+**niezależnie**: jeśli wysyłka PDF-a się nie powiedzie, a JPG już poszedł, kolejna
+próba wyśle tylko brakujący PDF — nic się nie zdubluje. Zadanie z dopasowaniem
+w Parts list, ale bez wysłanego jeszcze komentarza, ma w tabeli osobny stan
+**„brak komentarza”** — odróżnia się od „brak schematu”, żeby było widać, że
+akurat TO konkretnie jeszcze czeka.
 
 ## Częste pytania
 
