@@ -1,8 +1,10 @@
 # Generator zadań do ClickUp — instrukcja
 
-Aplikacja generuje zadania w ClickUp na podstawie BOM-u z Excela i dołącza do nich
-rysunki z OneDrive. Zastępuje ręczny import przez stronę ClickUpa i ręczne wgrywanie
-rysunków do każdego zadania osobno.
+Aplikacja ma **dwa moduły**: *Konstrukcja mechaniczna* generuje zadania w ClickUp na
+podstawie BOM-u z Excela i dołącza do nich rysunki z OneDrive; *Automatyka* generuje
+zadania instalacji elektryczno-pneumatycznej na podstawie listy urządzeń i dołącza do
+każdego widok właściwej strony schematu PDF. Zastępuje ręczny import przez stronę
+ClickUpa i ręczne wgrywanie załączników do każdego zadania osobno.
 
 ## Instalacja
 
@@ -15,6 +17,20 @@ rysunków do każdego zadania osobno.
 
 Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy kliknąć
 „⬇ Pobierz i zainstaluj”.
+
+## Wybór modułu
+
+Po starcie program pyta, który moduł otworzyć — dwa kafelki, klikalne w całości
+(podświetlają się pod myszką). Program zapamiętuje ostatnio używany i oznacza go
+etykietą „ostatnio używany”.
+
+Nazwa aktywnego modułu jest widoczna cały czas pod tytułem okna („Moduł: Automatyka”).
+Przycisk **⇆ Zmień moduł** w prawym górnym rogu nagłówka wraca do wyboru modułu bez
+zamykania programu — jeśli bieżący moduł ma niedokończoną pracę (np. zadania
+czekające na wysyłkę), program o to zapyta przed przełączeniem, tak samo jak przy
+zamknięciu okna.
+
+Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla obu modułów**.
 
 ## Pierwsze uruchomienie — ustawienia (⚙)
 
@@ -31,9 +47,13 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
    obrazek, **obok** pliku PDF (ClickUp pokazuje go od razu, bez pobierania).
    DPI 150 to dobry kompromis między czytelnością a rozmiarem.
    > Chcesz sam podgląd, bez PDF-a do pobrania? Odznacz `.pdf`, zostaw `.jpg`.
-6. **Zapisz** (zobaczysz „✓ Zapisano”).
+6. **Automatyka — schemat**: „Dołącz też oryginalny PDF wybranej strony” —
+   **domyślnie włączone**. Obok podglądu JPG (widać go w ClickUp bez pobierania)
+   zadanie dostaje też oryginalny, wektorowy PDF tej samej strony schematu —
+   przydatny do wydruku. Dotyczy tylko modułu Automatyka.
+7. **Zapisz** (zobaczysz „✓ Zapisano”).
 
-## Tworzenie zadań z BOM-u
+## Moduł: Konstrukcja mechaniczna — tworzenie zadań z BOM-u
 
 1. **Start** → *Utwórz zadania z Excela i dołącz rysunki*.
 2. **Plik Excel** → wskaż BOM, sprawdź arkusz i wiersz nagłówka, kliknij
@@ -158,6 +178,60 @@ skąd wzięły się pozycje.
 Jeśli na liście jest **kilka zadań o tej samej nazwie** (ten sam detal w różnych
 technologiach albo ilościach), każde z nich dostanie swój komplet rysunków — nie
 tylko pierwsze.
+
+## Moduł: Automatyka — zadania instalacji elektryczno-pneumatycznej
+
+Kreator ma siedem kroków: **Start → Plik Excel → Schemat → Lokalizacja → Kolumny →
+Wartości → Zadania**.
+
+1. **Plik Excel** — lista urządzeń, jeden wiersz = jedno urządzenie = jedno zadanie.
+2. **Schemat** — wskaż plik PDF ze schematem elektryczno-pneumatycznym. Program
+   skanuje go w tle (kilkaset stron to ok. 1,5 s) i buduje indeks numerów stron,
+   czytając blok tytułowy każdej strony. **Numer strony PDF-a to nie to samo, co
+   numer schematu** — nazwa zadania (np. „301MM1”) wskazuje numer schematu 301,
+   niezależnie od tego, która to fizycznie strona w pliku.
+   > Program zapamiętuje ostatnio użyty plik i skanuje go automatycznie przy
+   > kolejnym uruchomieniu — nie trzeba wskazywać go ponownie.
+3. **Lokalizacja** i **Kolumny** — identyczne jak w module mechanicznym: to samo
+   drzewo Space → Folder → Lista, ten sam ekran mapowania. **Sekcja, peryferia
+   i unit nie są sztywnymi rolami kolumn** — to zwykłe custom fieldy ClickUp,
+   dopasowywane tu tak samo jak każde inne pole (auto-zgadywanie po nazwie,
+   z możliwością poprawki).
+4. **Wartości** — jak w module mechanicznym, dla pól typu lista rozwijana.
+5. **Zadania** — jeden ekran (tabela + wysyłka), tak jak „Rysunki” w module
+   mechanicznym:
+   - **Wyszukiwarka i filtr** nad tabelą: *Do wysłania*, *Nowe*, *Istniejące
+     z brakami*, *Bez wybranej strony schematu*, *Niesprawdzone*, *Komplet*.
+   - **Kolumny**: Wyślij (checkbox) / Stan / Oznaczenie / Strona / W CU (liczba
+     załączników) / ID zadania / Brakuje (czego istniejącemu zadaniu jeszcze nie
+     dostaje). Klik w nagłówek sortuje, drugi klik odwraca kolejność.
+   - **Klik w ID zadania** otwiera je w przeglądarce; prawy przycisk kopiuje ID
+     albo link.
+   - Program **sam sprawdza stan** istniejących zadań w ClickUp od razu po
+     wejściu na ten ekran (raz — powrót przez „Wstecz” nie pyta API drugi raz).
+   - Przycisk **⬆ Wyślij zaznaczone zadania** tworzy i uzupełnia zadania —
+     **zadanie po zadaniu, każde w całości**, zanim ruszy kolejne. Wysyłkę można
+     bezpiecznie przerwać (**Pauza**/**Anuluj**): to, co już wysłano, zostaje
+     w ClickUp, reszta czeka na kolejne uruchomienie.
+
+**Numer schematu na więcej niż jednej stronie (albo na żadnej).** Gdy numer z nazwy
+zadania wskazuje kilka stron PDF-a naraz (albo żadnej), program **nie zgaduje** —
+przed wysyłką pokazuje zbiorczo listę takich pozycji z listą kandydatów do wyboru
+(i przyciskiem „Pokaż stronę”, żeby zerknąć, zanim się zdecydujesz). Można też
+zostawić pozycję bez strony — zadanie i tak powstanie, tylko bez widoku schematu.
+
+**Co dostaje każde zadanie:**
+- tagi `automatyka` i `offline` (muszą już istnieć w ClickUp — jeśli nie, program
+  zgłosi błąd przy pierwszej próbie),
+- podgląd JPG wybranej strony schematu,
+- oryginalny PDF tej samej strony — **jeśli włączone w ustawieniach** (domyślnie
+  tak; patrz sekcja „Automatyka — schemat” wyżej).
+
+**Uzupełnianie braków w istniejących zadaniach.** Zadanie, które już istnieje na
+liście, nie jest tworzone od nowa — program sprawdza, czego mu brakuje (tagów,
+JPG-a, PDF-a) i dosyła tylko to. Każdy plik liczy się do kompletu **niezależnie**:
+jeśli wysyłka PDF-a się nie powiedzie, a JPG już poszedł, kolejna próba wyśle
+tylko brakujący PDF — JPG nie zdubluje się.
 
 ## Częste pytania
 
