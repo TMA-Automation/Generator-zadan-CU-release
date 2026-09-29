@@ -1,10 +1,13 @@
 # Generator zadań do ClickUp — instrukcja
 
-Aplikacja ma **dwa moduły**: *Konstrukcja mechaniczna* generuje zadania w ClickUp na
-podstawie BOM-u z Excela i dołącza do nich rysunki z OneDrive; *Automatyka* generuje
-zadania instalacji elektryczno-pneumatycznej na podstawie listy urządzeń i dołącza do
-każdego widok właściwej strony schematu PDF. Zastępuje ręczny import przez stronę
-ClickUpa i ręczne wgrywanie załączników do każdego zadania osobno.
+Aplikacja ma **trzy moduły**: *Generator zadań - konstrukcja mechaniczna* generuje
+zadania w ClickUp na podstawie BOM-u z Excela i dołącza do nich rysunki z OneDrive;
+*Generator zadań - automatyka* generuje zadania instalacji elektryczno-pneumatycznej
+na podstawie listy urządzeń i dołącza do każdego widok właściwej strony schematu PDF;
+*Aktualizacja BOM o technologię obróbki* czyta z ClickUpa technologię obróbki
+poszczególnych detali i zapisuje ją w kopii BOM-u dla magazynu. Generatory zastępują
+ręczny import przez stronę ClickUpa i ręczne wgrywanie załączników do każdego zadania
+osobno.
 
 ## Instalacja
 
@@ -20,46 +23,58 @@ Aktualizacje zgłaszają się same żółtym paskiem u góry okna — wystarczy 
 
 ## Wybór modułu
 
-Po starcie program pyta, który moduł otworzyć — dwa kafelki, klikalne w całości
+Po starcie program pyta, który moduł otworzyć — trzy kafelki, klikalne w całości
 (podświetlają się pod myszką). Program zapamiętuje ostatnio używany i oznacza go
 etykietą „ostatnio używany”.
 
-Nazwa aktywnego modułu jest widoczna cały czas pod tytułem okna („Moduł: Automatyka”).
+Nazwa aktywnego modułu jest widoczna cały czas pod tytułem okna (np. „Moduł: Generator zadań - automatyka”).
 Przycisk **⇆ Zmień moduł** w prawym górnym rogu nagłówka wraca do wyboru modułu bez
 zamykania programu — jeśli bieżący moduł ma niedokończoną pracę (np. zadania
 czekające na wysyłkę), program o to zapyta przed przełączeniem, tak samo jak przy
 zamknięciu okna.
 
-Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla obu modułów**.
+Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla wszystkich modułów**.
 
 ## Pierwsze uruchomienie — ustawienia (⚙)
 
-1. **Token API ClickUp** — w ClickUp: awatar → *Settings* → *Apps* → *API Token*
-   (`Generate`/`Copy`). Wklej go w polu „Token API”.
-2. Kliknij **Wykryj** przy „Team ID” — rozwinie się lista zespołów, do których
-   token ma dostęp (np. `TMA_Produkcja (1553698)`). Wybierz właściwy.
-3. **Folder z rysunkami** — kliknij **Wykryj**. Program szuka zsynchronizowanego
-   folderu OneDrive z rysunkami. Możesz też wskazać go ręcznie (`…`) albo wkleić
-   link SharePoint.
-4. **Typy plików** — zaznacz, co ma trafiać do zadania (domyślnie `.pdf`).
-   Te pliki idą do ClickUpa takie, jakie leżą na OneDrive.
-5. **`.jpg` — podgląd stron z PDF** — zaznaczone dokłada do zadania rysunek jako
-   obrazek, **obok** pliku PDF (ClickUp pokazuje go od razu, bez pobierania).
-   DPI 150 to dobry kompromis między czytelnością a rozmiarem.
-   > Chcesz sam podgląd, bez PDF-a do pobrania? Odznacz `.pdf`, zostaw `.jpg`.
-6. **Automatyka — schemat**: dwa niezależne przełączniki. „Dołącz oryginalny PDF
-   wybranej strony schematu” — **domyślnie włączone** — dokłada oryginalny, wektorowy
-   PDF strony schematu, przydatny do wydruku. „Dołącz też podgląd JPG wybranej strony
-   schematu” — **domyślnie wyłączone** — dokłada dodatkowo obrazek (widać go w ClickUp
-   bez pobierania); JPG dubluje treść PDF-a, więc zostaje jako opcja, nie domyślne
-   zachowanie. Dotyczy tylko modułu Automatyka.
-7. **Zapisz** (zobaczysz „✓ Zapisano”).
+Okno ustawień ma cztery zakładki: **Ogólne**, **Konstrukcja mechaniczna**,
+**Automatyka** i **Aktualizacje**.
 
-## Moduł: Konstrukcja mechaniczna — tworzenie zadań z BOM-u
+1. Zakładka **Ogólne** → **Token API ClickUp** — w ClickUp: awatar → *Settings* →
+   *Apps* → *API Token* (`Generate`/`Copy`). Wklej go w polu „Token API”.
+2. Zakładka **Ogólne** → kliknij **Wykryj** przy „Team ID” — rozwinie się lista
+   zespołów, do których token ma dostęp (np. `TMA_Produkcja (1553698)`). Wybierz
+   właściwy. Tu też jest przełącznik powiadomień („ClickUp — powiadomienia”).
+3. Zakładka **Konstrukcja mechaniczna** → **Folder z rysunkami** — kliknij
+   **Wykryj**. Program szuka zsynchronizowanego folderu OneDrive z rysunkami. Możesz
+   też wskazać go ręcznie (`…`) albo wkleić link SharePoint.
+4. Zakładka **Konstrukcja mechaniczna** → **Typy plików** — zaznacz, co ma trafiać do
+   zadania (domyślnie `.pdf`). Te pliki idą do ClickUpa takie, jakie leżą na OneDrive.
+5. Zakładka **Konstrukcja mechaniczna** → **`.jpg` — podgląd stron z PDF** —
+   zaznaczone dokłada do zadania rysunek jako obrazek, **obok** pliku PDF (ClickUp
+   pokazuje go od razu, bez pobierania). DPI 150 to dobry kompromis między
+   czytelnością a rozmiarem.
+   > Chcesz sam podgląd, bez PDF-a do pobrania? Odznacz `.pdf`, zostaw `.jpg`.
+6. Zakładka **Automatyka** → **schemat**: dwa niezależne przełączniki. „Dołącz
+   oryginalny PDF wybranej strony schematu” — **domyślnie włączone** — dokłada
+   oryginalny, wektorowy PDF strony schematu, przydatny do wydruku. „Dołącz też
+   podgląd JPG wybranej strony schematu” — **domyślnie wyłączone** — dokłada
+   dodatkowo obrazek (widać go w ClickUp bez pobierania); JPG dubluje treść PDF-a,
+   więc zostaje jako opcja, nie domyślne zachowanie. Dotyczy tylko modułu Automatyka.
+7. Zakładka **Aktualizacje** — repozytorium, z którego program pobiera nowe wersje
+   (zostaw domyślne).
+8. **Zapisz** (zobaczysz „✓ Zapisano”).
+
+Moduł *Aktualizacja BOM o technologię obróbki* korzysta tylko z ustawień z zakładki
+**Ogólne** (token i Team ID).
+
+## Moduł: Generator zadań - konstrukcja mechaniczna — tworzenie zadań z BOM-u
 
 1. **Start** → *Utwórz zadania z Excela i dołącz rysunki*.
 2. **Plik Excel** → wskaż BOM, sprawdź arkusz i wiersz nagłówka, kliknij
-   *Odśwież podgląd*.
+   *Odśwież podgląd*. Podgląd Excela (we wszystkich modułach) ma pole **Szukaj**,
+   sortowanie po kliknięciu w nagłówek kolumny (drugi klik odwraca kolejność)
+   i licznik „widocznych: X z Y”.
    > Jeśli pojawi się ostrzeżenie o niepoliczonych formułach — otwórz plik w Excelu
    > i zapisz go, albo wybierz na nazwę zadania inną kolumnę.
 3. **Lokalizacja** → w drzewie rozwiń folder i kliknij **listę**. Wszystkie pozycje
@@ -70,7 +85,8 @@ Ustawienia (token ClickUp, foldery, przełączniki) są **wspólne dla obu modu�
      tylko wtedy, gdy detale mają być jego subtaskami; można wskazać dowolny
      subtask, na dowolnej głębokości, nie tylko zadanie najwyższego poziomu.
      Wpisanie fragmentu nazwy w polu wyszukiwania nad drzewem filtruje je na
-     dowolnym poziomie zagnieżdżenia naraz. Przy listach z bardzo wieloma
+     dowolnym poziomie zagnieżdżenia naraz, a przy znalezionym zadaniu pokazuje
+     **całe jego poddrzewo** — możesz od razu zejść niżej, do właściwego subtaska. Przy listach z bardzo wieloma
      subtaskami pobranie ich wszystkich bywa długie (pasek na dole pokazuje,
      ile już pobrano) — to jednorazowy koszt przy pierwszym kliknięciu listy.
    - Pole wyszukiwania u góry filtruje drzewo. Listy w folderach doczytują się
@@ -187,7 +203,7 @@ Jeśli na liście jest **kilka zadań o tej samej nazwie** (ten sam detal w ró�
 technologiach albo ilościach), każde z nich dostanie swój komplet rysunków — nie
 tylko pierwsze.
 
-## Moduł: Automatyka — zadania instalacji elektryczno-pneumatycznej
+## Moduł: Generator zadań - automatyka — zadania instalacji elektryczno-pneumatycznej
 
 Kreator ma siedem kroków: **Start → Plik Excel → Schemat → Lokalizacja → Kolumny →
 Wartości → Zadania**.
@@ -250,6 +266,75 @@ w Parts list, ale bez wysłanego jeszcze komentarza, ma w tabeli osobny stan
 **„brak komentarza”** — odróżnia się od „brak schematu”, żeby było widać, że
 akurat TO konkretnie jeszcze czeka.
 
+## Moduł: Aktualizacja BOM o technologię obróbki
+
+Moduł **nic nie tworzy w ClickUp — tylko czyta**. Dla każdego detalu z BOM-u sprawdza,
+jaką technologię obróbki wpisano w jego zadaniu (pole „Technologia obrobka”),
+sprowadza ją do jednej z 13 grup magazynowych i zapisuje **kopię BOM-u** z kolumną
+„Features.Info dla magazynu”. Uwzględnia tylko pozycje BOM-u z producentem
+**„Obróbka”** — pozostałe są pomijane (program podaje, ile ich było) i zostają puste
+w kolumnie wynikowej.
+
+Kreator ma sześć kroków: **Start → Plik Excel → Lokalizacja → Pole i kolumna →
+Technologie → Zapis**.
+
+1. **Plik Excel** — wskaż BOM, tak samo jak w pozostałych modułach.
+2. **Lokalizacja** („Skąd czytać technologie”) — wskaż listę ClickUp z zadaniami
+   rysunków. Opcjonalnie wybierz zadanie nadrzędne — wtedy program czyta tylko jego
+   subtaski.
+3. **Pole i kolumna** — program sam proponuje pole ClickUp „Technologia obrobka”
+   oraz kolumnę BOM-u z indeksem detalu (np. „Indeks TMA”). Sprawdź i w razie potrzeby
+   popraw. Zadania są dopasowywane po **indeksie rysunku, bez rewizji**
+   (`TMA-007793-A` i `TMA-007793-B` to ten sam detal).
+4. **Technologie** — tabela z jednym wierszem na każdy indeks rysunku. Kolumna „Stan”
+   mówi, czy trzeba coś zrobić:
+
+   | Stan | Znaczenie |
+   |---|---|
+   | ✓ spójna | wszystkie zadania tego indeksu mają technologię z tej samej grupy |
+   | ⚠ różne grupy | zadania tego indeksu mają technologie z różnych grup — **musisz wybrać** |
+   | ✗ brak zadań w CU | na liście nie ma żadnego zadania z tym indeksem |
+   | ? pole puste | zadanie jest, ale technologia nie jest w nim wypełniona |
+
+   Wiersz z ⚠ rozstrzygasz **dwuklikiem** — wybierasz grupę z listy. Wybór dotyczy
+   **wszystkich wierszy BOM-u z tym indeksem**. Dopóki nie rozstrzygniesz wszystkich
+   konfliktów, przycisk **Dalej** jest zablokowany. Puste pole w części zadań nie jest
+   konfliktem. Tabelę można sortować kliknięciem w nagłówek kolumny (drugi klik
+   odwraca kolejność) i przeszukiwać polem **Szukaj**; licznik „widocznych: X z Y”
+   pokazuje, ile wierszy przeszło przez filtr.
+5. **Zapis** — program zapisuje kopię `{nazwa}_Podzial_Obrobki.xlsx` **w tym samym
+   folderze** co BOM. Grupa trafia do kolumny „Features.Info dla magazynu”:
+   - jeśli kolumna już jest (BOM z ERP) — jej zawartość zostaje **nadpisana**,
+   - jeśli jej nie ma (BOM z Onshape) — jest **dopisana na końcu** tabeli.
+
+   Plik źródłowy **nie jest zmieniany**.
+   > Kopia jest zapisywana innym narzędziem niż Excel, więc obrazy, wykresy
+   > i kontrolki formularzy z BOM-u mogą w niej nie przetrwać. Oryginał zostaje bez zmian.
+
+**Grupy technologii.** Opcji w polu „Technologia obrobka” jest kilkadziesiąt
+(grubości płyt, średnice prętów…), a magazyn potrzebuje kilkunastu folderów, więc
+program przypisuje opcje do grup według nazwy. **„Obróbka zewnętrzna” jest pierwszą
+i najważniejszą grupą** — detale oddawane na zewnątrz.
+
+| Grupa | Przykładowe opcje |
+|---|---|
+| Obróbka zewnętrzna | Obróbka zewnętrzna |
+| Aluminium płyta C250 | PA … C250 |
+| Aluminium – inne gatunki | PA, PAC (inne niż C250) |
+| POM | POM |
+| Pręty | Pręt … |
+| Poliwęglan | Poliwęglan |
+| Inne tworzywa i płyty | PE, PTFE, PVDF, tworzywo sztuczne, Tekstolit, HDF, Dibond, Gąbka |
+| Profile, rury, kątowniki | Profil, Rura, Kątownik |
+| Miedź i mosiądz | Miedź, Mosiądz |
+| Obróbka CNC HAAS | opcje z „HAAS” w nazwie |
+| Druk 3D | opcje z „Druk3D” w nazwie |
+| Laser | opcje z „Laser” w nazwie |
+| Pozostałe | Element handlowe, Produkcja, Rysunek złożeniowy oraz każda nierozpoznana opcja |
+
+Opcja, której program nie rozpoznaje, trafia do grupy „Pozostałe” i jest oznaczona
+**ostrzeżeniem** — warto wtedy zgłosić ją twórcy programu, żeby dopisał regułę.
+
 ## Częste pytania
 
 **Uruchomiłem drugi raz na tym samym pliku — czy zrobią się duplikaty?**
@@ -280,7 +365,7 @@ załączników zadania wysyła normalnie.
 **Czy program dopisze mnie do obserwujących setek zadań?**
 Nie. ClickUp robi to automatycznie przy każdym zadaniu, komentarzu i załączniku,
 więc program po domknięciu zadania sam Cię z niego wypisuje. Przełącznik jest
-w ustawieniach ⚙, sekcja „ClickUp — powiadomienia”.
+w ustawieniach ⚙, zakładka **Ogólne**, sekcja „ClickUp — powiadomienia”.
 
 **Skąd program wie, jak przypisać kolumny?**
 Za pierwszym razem zgaduje po nazwach. Twoje poprawki zapamiętuje jako profil dla
